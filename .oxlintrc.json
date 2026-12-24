@@ -15,7 +15,16 @@
     "typescript/no-non-null-assertion": "warn",
     "typescript/no-explicit-any": "warn",
     "react/no-array-index-key": "warn",
-    "react-hooks/rules-of-hooks": "error"
+    "react-hooks/rules-of-hooks": "error",
+    "react/immutability": "error",
+    "react/refs": "error",
+    "react/purity": "error",
+    "react/static-components": "error",
+    "react/incompatible-library": "error",
+    "react/invariant": "error",
+    "react/use-memo": "error",
+    "react/void-use-memo": "error",
+    "react/preserve-manual-memoization": "error"
   },
   "ignorePatterns": [
     "dist",
