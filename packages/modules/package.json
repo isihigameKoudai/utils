@@ -6,20 +6,20 @@
   "main": "./index.ts",
   "types": "./index.ts",
   "dependencies": {
-    "@google/genai": "^1.51.0",
-    "@mediapipe/tasks-vision": "^0.10.14",
-    "@react-three/fiber": "^9.3.0",
+    "@google/genai": "^3.11.1",
+    "@mediapipe/tasks-vision": "^1.4.0",
+    "@react-three/fiber": "^9.8.2",
     "@utils/core": "workspace:*",
-    "chromadb": "^3.4.3",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "three": "^0.180.0",
+    "chromadb": "^3.5.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "three": "^0.187.0",
     "typestyle": "^2.4.0",
-    "zustand": "^5.0.8"
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.1",
-    "@types/three": "^0.180.0"
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0"
   }
 }

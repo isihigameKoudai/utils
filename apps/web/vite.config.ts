@@ -13,7 +13,7 @@ export default defineConfig({
       routesDirectory: './src/routes',
       autoCodeSplitting: true,
     }),
-    react(),
+    react({ compiler: true }),
   ],
   resolve: {
     alias: {

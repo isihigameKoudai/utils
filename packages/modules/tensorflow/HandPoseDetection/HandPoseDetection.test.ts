@@ -48,6 +48,7 @@ describe('HandPoseDetection', () => {
 				],
 			}),
 			close: vi.fn(),
+			enableLogging: vi.fn(),
 		});
 
 		detector = new HandPoseDetection({

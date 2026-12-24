@@ -50,6 +50,7 @@ describe('PoseDetection', () => {
 				worldLandmarks: [],
 			}),
 			close: vi.fn(),
+			enableLogging: vi.fn(),
 		});
 
 		detector = new PoseDetection({

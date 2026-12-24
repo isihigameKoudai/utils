@@ -41,6 +41,7 @@ describe('FaceLandmarkDetection', () => {
 				facialTransformationMatrixes: [],
 			}),
 			close: vi.fn(),
+			enableLogging: vi.fn(),
 		});
 
 		detector = new FaceLandmarkDetection({

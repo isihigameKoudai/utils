@@ -49,6 +49,7 @@ describe('FaceDetection', () => {
 				],
 			}),
 			close: vi.fn(),
+			enableLogging: vi.fn(),
 		});
 
 		detector = new FaceDetection({
