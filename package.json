@@ -18,15 +18,15 @@
   },
   "devDependencies": {
     "@anthropic-ai/claude-code": "^2.0.14",
-    "@types/node": "^24.7.1",
-    "@vitejs/plugin-react": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-react": "^6.3.1",
     "husky": "^9.1.7",
-    "lint-staged": "^16.2.4",
-    "oxfmt": "^0.78.0",
-    "oxlint": "^1.93.0",
+    "lint-staged": "^17.7.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "tsrs": "0.25.0-ts7.1.0-beta",
     "typescript": "^7.0.2",
-    "vitest": "4.1.8"
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "{apps,packages}/**/*.{ts,tsx}": [

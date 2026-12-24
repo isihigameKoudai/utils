@@ -31,9 +31,9 @@ describe('Audio', () => {
 		mockMediaSource = mediaSourceMock;
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		// oxlint-disable-next-line typescript/no-explicit-any -- mock
-		vi.spyOn(windowMock as any, 'AudioContext').mockImplementation(
-			() => mockContext,
-		);
+		vi.spyOn(windowMock as any, 'AudioContext').mockImplementation(function () {
+			return mockContext;
+		});
 
 		audio = new Audio({ navigator: navigatorMock, window: windowMock });
 	});

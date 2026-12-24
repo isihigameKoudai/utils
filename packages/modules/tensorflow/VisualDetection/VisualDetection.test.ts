@@ -57,6 +57,7 @@ describe('VisualDetection', () => {
 			detect: vi.fn(),
 			detectForVideo: vi.fn().mockReturnValue({ detections: mockDetections }),
 			close: vi.fn(),
+			enableLogging: vi.fn(),
 		});
 
 		visualDetector = new VisualDetection({

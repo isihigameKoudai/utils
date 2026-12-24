@@ -21,8 +21,12 @@ export const navigatorMock = {
 export const windowMock = {
 	requestAnimationFrame: vi.fn().mockReturnValue(1),
 	cancelAnimationFrame: vi.fn().mockReturnValue(1),
-	AudioContext: vi.fn().mockImplementation(() => AudioContextMock),
-	webkitAudioContext: vi.fn().mockImplementation(() => AudioContextMock),
+	AudioContext: vi.fn().mockImplementation(function () {
+		return new AudioContextMock({} as AnalyserNode);
+	}),
+	webkitAudioContext: vi.fn().mockImplementation(function () {
+		return new AudioContextMock({} as AnalyserNode);
+	}),
 	innerWidth: 1024,
 	innerHeight: 768,
 } as unknown as Window & typeof globalThis;
