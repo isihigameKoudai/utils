@@ -66,3 +66,6 @@ Thumbs.db
 # *.avi
 # *.mkv
 # *.webm
+
+# tla-ts trace output
+Program_TTrace_*

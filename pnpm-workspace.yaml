@@ -16,3 +16,6 @@ allowBuilds:
   esbuild: true
   protobufjs: true
   unrs-resolver: true
+permissions:
+  '@0no-co/react-tla':
+    skills: true

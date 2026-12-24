@@ -12,11 +12,13 @@
     "format": "oxfmt --write packages apps",
     "format:check": "oxfmt --check packages apps",
     "typecheck": "tsrs --noEmit --fast",
+    "verify:tla": "node script/verify-tla.mjs",
     "claude": "npx tsx script/claude.ts",
     "generate:cursorrules": "node script/generate-cursor-rules.js \"**/*.ai.md\" \".cursor/rules/main.mdc\"",
     "prepare": "husky"
   },
   "devDependencies": {
+    "@0no-co/react-tla": "^0.0.1",
     "@anthropic-ai/claude-code": "^2.0.14",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-react": "^6.3.1",
@@ -24,6 +26,7 @@
     "lint-staged": "^17.7.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
+    "tla": "^0.0.24",
     "tsrs": "0.25.0-ts7.1.0-beta",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
