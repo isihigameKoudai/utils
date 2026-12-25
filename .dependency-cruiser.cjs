@@ -1,7 +1,50 @@
 /** @type {import('dependency-cruiser').IConfiguration} */
+
+// ── 垂直レイヤリング（features/* と shared/ の配下） ────────────────────────
+// 下位レイヤ → 上位レイヤ への import を禁止する。
+// 下から上へ: constants < api/modules < components < layouts < pages
+// 同じ配列内は同一レイヤ（相互 import OK）。`ui` は `components` 相当として同列に置く。
+const LAYER_LEVELS = [
+  ['constants'], // 0: 定数・型（最下層）
+  ['api', 'modules'], // 1: データアクセス / ロジック
+  ['components', 'ui'], // 2: UI コンポーネント
+  ['layouts'], // 3: レイアウト
+  ['pages'], // 4: ページ（最上層）
+];
+
+// 各レイヤについて「上位レイヤへの import を禁止する」ルールを生成する。
+// - fromPath: from のパス先頭（features では同一 feature を表すキャプチャを含む）
+// - toRef   : to のパスで同じスコープを参照する形（`$1` は from のキャプチャを展開）
+function buildLayerRules(scopeLabel, fromPath, toRef) {
+  const rules = [];
+  for (let i = 0; i < LAYER_LEVELS.length - 1; i++) {
+    const from = LAYER_LEVELS[i];
+    const to = LAYER_LEVELS.slice(i + 1).flat();
+    rules.push({
+      name: `no-upward-import-${scopeLabel}-${from.join('-')}`,
+      comment: `${scopeLabel} 配下: ${from.join('/')} は上位レイヤ [${to.join('/')}] を import してはならない`,
+      severity: 'error',
+      from: { path: `${fromPath}(?:${from.join('|')})/` },
+      to: { path: `${toRef}(?:${to.join('|')})/` },
+    });
+  }
+  return rules;
+}
+
+const featureLayerRules = buildLayerRules(
+  'feature',
+  '^apps/web/src/features/([^/]+)/',
+  '^apps/web/src/features/$1/',
+);
+const sharedLayerRules = buildLayerRules(
+  'shared',
+  '^apps/web/src/shared/',
+  '^apps/web/src/shared/',
+);
+
 module.exports = {
   forbidden: [
-    // ── レイヤリング強制 ────────────────────────────────────────────────
+    // ── パッケージ間レイヤリング強制 ────────────────────────────────────
     // 依存方向: apps/web → packages/{domains → modules → core}
     // (core は最下層。上位レイヤへの import を機械的に禁止する)
     {
@@ -25,6 +68,27 @@ module.exports = {
       from: { path: '^packages/domains' },
       to: { path: '^apps/web' },
     },
+    // ── apps/web 配下の境界 ────────────────────────────────────────────
+    {
+      name: 'no-inter-feature-imports',
+      comment: 'features 同士の横断 import は禁止（同じ feature 内は許可）',
+      severity: 'error',
+      from: { path: '^apps/web/src/features/([^/]+)/' },
+      to: {
+        path: '^apps/web/src/features/([^/]+)/',
+        pathNot: '^apps/web/src/features/$1/',
+      },
+    },
+    {
+      name: 'shared-not-to-features',
+      comment: 'shared は features を import してはならない',
+      severity: 'error',
+      from: { path: '^apps/web/src/shared/' },
+      to: { path: '^apps/web/src/features/' },
+    },
+    // ── 垂直レイヤリング（上記 LAYER_LEVELS から生成） ───────────────────
+    ...featureLayerRules,
+    ...sharedLayerRules,
 
     // ── 一般ルール ──────────────────────────────────────────────────────
     {
@@ -58,23 +122,6 @@ module.exports = {
       severity: 'error',
       from: {},
       to: { license: 'GPL' },
-    },
-    {
-      name: 'no-inter-feature-imports',
-      comment: 'features 同士の横断 import は禁止（同じ feature 内は許可）',
-      severity: 'error',
-      from: { path: '^apps/web/src/features/([^/]+)/' },
-      to: {
-        path: '^apps/web/src/features/([^/]+)/',
-        pathNot: '^apps/web/src/features/$1/',
-      },
-    },
-    {
-      name: 'shared-not-to-features',
-      comment: 'shared は features を import してはならない',
-      severity: 'error',
-      from: { path: '^apps/web/src/shared/' },
-      to: { path: '^apps/web/src/features/' },
     },
   ],
 
