@@ -4,7 +4,7 @@ import {
 	Outlet,
 } from '@tanstack/react-router';
 
-import { RootLayout } from '../components/RootLayout';
+import { RootLayout } from '@/shared/layouts/RootLayout';
 
 const TanStackRouterDevtools = import.meta.env.DEV
 	? lazyRouteComponent(
