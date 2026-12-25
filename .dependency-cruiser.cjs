@@ -52,6 +52,13 @@ module.exports = {
       from: {},
       to: { couldNotResolve: true },
     },
+    {
+      name: 'not-to-copyleft',
+      comment: 'コピーレフト (GPL/LGPL/AGPL) ライセンスの外部依存は禁止',
+      severity: 'error',
+      from: {},
+      to: { license: 'GPL' },
+    },
   ],
 
   options: {
