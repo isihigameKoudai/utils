@@ -4,7 +4,7 @@ import {
 	createDatabaseItem,
 	type DatabaseItem,
 	isDatabaseItemEmpty,
-} from '../../models/databaseItem';
+} from '../../domains/models/databaseItem';
 
 import type { ChromaStatus, DatabaseState } from './type';
 

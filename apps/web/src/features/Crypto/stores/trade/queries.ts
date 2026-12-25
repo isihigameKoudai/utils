@@ -2,7 +2,7 @@ import type { CandlestickData, UTCTimestamp } from 'lightweight-charts';
 
 import type { QueriesProps } from '@utils/modules/i-state';
 
-import type { MultiTimeframe, TokenSymbol } from '../../constants';
+import type { MultiTimeframe, TokenSymbol } from '../../domains/constants';
 
 import type { ChartDataKey, TradeState } from './type';
 

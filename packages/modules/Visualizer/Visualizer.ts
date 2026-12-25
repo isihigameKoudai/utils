@@ -3,14 +3,14 @@ import { Audio } from '../Media';
 import type { RenderCallBack, RenderOptions } from './type';
 
 // requestAnimationFrame の定義を修正
-export const getRequestAnimationFrame = (win: Window & typeof globalThis) =>
+const getRequestAnimationFrame = (win: Window & typeof globalThis) =>
 	win.requestAnimationFrame ||
 	win.mozRequestAnimationFrame ||
 	win.webkitRequestAnimationFrame ||
 	win.msRequestAnimationFrame;
 
 // cancelAnimationFrame の定義を修正
-export const getCancelAnimationFrame = (win: Window & typeof globalThis) =>
+const getCancelAnimationFrame = (win: Window & typeof globalThis) =>
 	win.cancelAnimationFrame ||
 	win.webkitCancelAnimationFrame ||
 	win.mozCancelAnimationFrame ||

@@ -1,7 +1,7 @@
 import type { ActionsProps } from '@utils/modules/i-state';
 
 import { fetchTradeDataList } from '../../api/crypto';
-import type { MultiTimeframe, TokenSymbol } from '../../constants';
+import type { MultiTimeframe, TokenSymbol } from '../../domains/constants';
 import { toCandlestickData } from '../../shared/CryptoChart/model/CandleStick';
 
 import { type queries, toChartDataKey } from './queries';

@@ -3,7 +3,7 @@
  * 棒グラフコンポーネントで使用する型定義
  */
 
-import type { Bill } from '../../models/Bill';
+import type { Bill } from '../../domains/models/Bill';
 
 /** ソート順序の型 */
 export type SortOrder = 'none' | 'asc' | 'desc';

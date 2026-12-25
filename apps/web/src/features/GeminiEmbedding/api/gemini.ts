@@ -1,7 +1,7 @@
 import { defineGemini } from '@utils/modules/ai/google';
 
-import type { EmbeddingResultParams } from '../models/embeddingResult';
-import type { GenerationResultParams } from '../models/generationResult';
+import type { EmbeddingResultParams } from '../domains/models/embeddingResult';
+import type { GenerationResultParams } from '../domains/models/generationResult';
 
 /**
  * Gemini API キーはこのブラウザの localStorage にのみ保持し、

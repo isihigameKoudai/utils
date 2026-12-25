@@ -1,16 +1,16 @@
 import type { CandlestickData, UTCTimestamp } from 'lightweight-charts';
 
-import type { MultiTimeframe, TokenSymbol } from '../../constants';
+import type { MultiTimeframe, TokenSymbol } from '../../domains/constants';
 
 export type ChartDataKey = `${TokenSymbol}_${MultiTimeframe}`;
 
-export type ChartDataCache = Partial<
+type ChartDataCache = Partial<
 	Record<ChartDataKey, CandlestickData<UTCTimestamp>[]>
 >;
 
 export type LoadingState = Partial<Record<ChartDataKey, boolean>>;
 
-export type ErrorState = Partial<Record<ChartDataKey, string>>;
+type ErrorState = Partial<Record<ChartDataKey, string>>;
 
 export type TradeState = {
 	selectedSymbols: TokenSymbol[];

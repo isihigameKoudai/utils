@@ -9,5 +9,3 @@ export const GenerationStore = defineStore({
 	queries,
 	actions,
 });
-
-export type { GenerationState } from './type';

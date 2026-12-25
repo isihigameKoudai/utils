@@ -2,7 +2,7 @@
 // ブランド別のCSV行を集計用フォーマットへ正規化する。
 // JCBの金額表示（通貨記号・カンマ）を数値文字列へ変換し、日付・店舗も共通形式へ揃える。
 
-import type { BillProps } from '../models/Bill';
+import type { BillProps } from '../domains/models/Bill';
 import type { Brand } from '../types/brand';
 
 /**

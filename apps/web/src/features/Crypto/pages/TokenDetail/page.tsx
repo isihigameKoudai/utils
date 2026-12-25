@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
-import { CryptoChart } from '../../components/CryptoChart';
-import type { TokenSymbol } from '../../constants';
+import { CryptoChart } from '../../ui/CryptoChart';
+import type { TokenSymbol } from '../../domains/constants';
 import { useTokenDetail } from '../../hooks/useTokenDetail';
 
 import {

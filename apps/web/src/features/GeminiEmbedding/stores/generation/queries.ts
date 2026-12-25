@@ -4,7 +4,7 @@ import {
 	createGenerationResult,
 	type GenerationResult,
 	isGenerationResultEmpty,
-} from '../../models/generationResult';
+} from '../../domains/models/generationResult';
 
 import type { GenerationState } from './type';
 

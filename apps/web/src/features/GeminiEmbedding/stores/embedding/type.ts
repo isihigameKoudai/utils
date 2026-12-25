@@ -1,4 +1,4 @@
-import type { EmbeddingResultParams } from '../../models/embeddingResult';
+import type { EmbeddingResultParams } from '../../domains/models/embeddingResult';
 
 export type EmbeddingState = {
 	result: EmbeddingResultParams | null;

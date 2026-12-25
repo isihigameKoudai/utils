@@ -1,6 +1,6 @@
 import type { ActionsProps } from '@utils/modules/i-state';
 
-import type { GenerationResultParams } from '../../models/generationResult';
+import type { GenerationResultParams } from '../../domains/models/generationResult';
 
 import type { queries } from './queries';
 import type { GenerationState } from './type';

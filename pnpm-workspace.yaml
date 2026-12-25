@@ -13,6 +13,7 @@ blockExoticSubdeps: true
 allowBuilds:
   '@anthropic-ai/claude-code': true
   '@google/genai': true
+  '@swc/core': true
   esbuild: true
   protobufjs: true
   unrs-resolver: true

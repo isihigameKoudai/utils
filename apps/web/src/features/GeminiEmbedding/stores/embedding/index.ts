@@ -9,5 +9,3 @@ export const EmbeddingStore = defineStore({
 	queries,
 	actions,
 });
-
-export type { EmbeddingState } from './type';
