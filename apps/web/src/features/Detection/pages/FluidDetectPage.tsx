@@ -6,7 +6,7 @@ import type {
 	VisualDetection,
 } from '@utils/modules/tensorflow';
 
-import VisualDetectionView from '../components/VisualDetectionView';
+import VisualDetectionView from '@/shared/components/VisualDetectionView';
 import WebGL from '../modules/WebGL';
 
 export default function FluidDetectPage() {

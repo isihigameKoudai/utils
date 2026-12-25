@@ -5,7 +5,7 @@ import {
 	VisualDetection,
 } from '@utils/modules/tensorflow';
 
-import VisualDetectionView from '../components/VisualDetectionView';
+import VisualDetectionView from '@/shared/components/VisualDetectionView';
 
 export default function DetectorPage() {
 	const detectorRef = useRef(

@@ -59,10 +59,29 @@ module.exports = {
       from: {},
       to: { license: 'GPL' },
     },
+    {
+      name: 'no-inter-feature-imports',
+      comment: 'features 同士の横断 import は禁止（同じ feature 内は許可）',
+      severity: 'error',
+      from: { path: '^apps/web/src/features/([^/]+)/' },
+      to: {
+        path: '^apps/web/src/features/([^/]+)/',
+        pathNot: '^apps/web/src/features/$1/',
+      },
+    },
+    {
+      name: 'shared-not-to-features',
+      comment: 'shared は features を import してはならない',
+      severity: 'error',
+      from: { path: '^apps/web/src/shared/' },
+      to: { path: '^apps/web/src/features/' },
+    },
   ],
 
   options: {
     doNotFollow: { path: 'node_modules' },
+    // ビルド成果物・coverage は cruise 対象外（apps/web/dist が残るだけで誤爆するため）
+    exclude: { path: '^(apps/web/dist|coverage)/' },
     // TypeScript 7.0.x は dependency-cruiser が未対応 → SWC でパースする
     parser: 'swc',
     // `@` エイリアス (root tsconfig.json の `@/*` → apps/web/src/*) を解決する

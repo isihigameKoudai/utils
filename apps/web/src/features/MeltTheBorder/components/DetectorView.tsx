@@ -1,7 +1,7 @@
 import type React from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import VisualDetectionView from '@/features/Detection/components/VisualDetectionView';
+import VisualDetectionView from '@/shared/components/VisualDetectionView';
 import {
 	type DetectedObject,
 	VisualDetection,
