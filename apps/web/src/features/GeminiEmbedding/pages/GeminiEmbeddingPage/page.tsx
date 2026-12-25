@@ -2,7 +2,7 @@ import type React from 'react';
 import { useState } from 'react';
 
 import { getGeminiApiKey, setGeminiApiKey } from '../../api';
-import { ALL_SUPPORTED_TYPES } from '../../constants';
+import { ALL_SUPPORTED_TYPES } from '../../domains/constants';
 import { useEmbeddingFeature } from '../../hooks';
 import type { ChromaStatus } from '../../stores/database';
 

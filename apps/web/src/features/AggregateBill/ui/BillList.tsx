@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 
 import { styled } from '@utils/modules/ui/styled';
 
-import type { Bill } from '../models/Bill';
+import type { Bill } from '../domains/models/Bill';
 
 const Table = styled('table')({
 	width: '100%',

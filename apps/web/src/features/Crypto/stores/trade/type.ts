@@ -1,6 +1,6 @@
 import type { CandlestickData, UTCTimestamp } from 'lightweight-charts';
 
-import type { MultiTimeframe, TokenSymbol } from '../../constants';
+import type { MultiTimeframe, TokenSymbol } from '../../domains/constants';
 
 export type ChartDataKey = `${TokenSymbol}_${MultiTimeframe}`;
 

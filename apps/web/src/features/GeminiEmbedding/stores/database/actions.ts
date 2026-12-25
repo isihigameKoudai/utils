@@ -1,6 +1,6 @@
 import type { ActionsProps } from '@utils/modules/i-state';
 
-import type { DatabaseItemParams } from '../../models/databaseItem';
+import type { DatabaseItemParams } from '../../domains/models/databaseItem';
 
 import type { queries } from './queries';
 import type { ChromaStatus, DatabaseState } from './type';

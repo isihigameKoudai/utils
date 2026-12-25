@@ -1,4 +1,4 @@
-import type { GenerationResultParams } from '../../models/generationResult';
+import type { GenerationResultParams } from '../../domains/models/generationResult';
 
 export type GenerationState = {
 	result: GenerationResultParams | null;

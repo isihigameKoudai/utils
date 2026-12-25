@@ -2,14 +2,21 @@
 
 // ── 垂直レイヤリング（features/* と shared/ の配下） ────────────────────────
 // 下位レイヤ → 上位レイヤ への import を禁止する。
-// 下から上へ: constants < api/modules < components < layouts < pages
-// 同じ配列内は同一レイヤ（相互 import OK）。`ui` は `components` 相当として同列に置く。
+// 下から上へ:
+//   domains/constants < domains/models < api/modules < stores < services < hooks < ui < layouts < pages
+// 同じ配列内は同一レイヤ（相互 import OK）。
+// domains/ は「ドメイン情報（constants + models）をまとめるグルーピングフォルダ」で、
+// そこに含まれる constants / models が別々のレイヤを成す（同居は意図どおり）。
 const LAYER_LEVELS = [
-  ['constants'], // 0: 定数・型（最下層）
-  ['api', 'modules'], // 1: データアクセス / ロジック
-  ['ui'], // 2: UI コンポーネント
-  ['layouts'], // 3: レイアウト
-  ['pages'], // 4: ページ（最上層）
+  ['domains/constants'], // 0: 定数（最下層）
+  ['domains/models'], // 1: ドメインモデル
+  ['api', 'modules'], // 2: データアクセス / ロジック
+  ['stores'], // 3: ストア（状態管理）
+  ['services'], // 4: サービス（DI）
+  ['hooks'], // 5: React フック（store/service を束ね、component 系から使われる）
+  ['ui'], // 6: UI コンポーネント
+  ['layouts'], // 7: レイアウト
+  ['pages'], // 8: ページ（最上層）
 ];
 
 // 各レイヤについて「上位レイヤへの import を禁止する」ルールを生成する。
@@ -89,6 +96,27 @@ module.exports = {
     // ── 垂直レイヤリング（上記 LAYER_LEVELS から生成） ───────────────────
     ...featureLayerRules,
     ...sharedLayerRules,
+    // ── DI: service は store を実行時 import しない（型のみ import type は許可） ──
+    {
+      name: 'service-not-to-store-runtime',
+      comment: 'services (DI) は stores を実行時に import してはならない（型のみ許可）',
+      severity: 'error',
+      from: { path: '^apps/web/src/features/([^/]+)/services/' },
+      to: {
+        path: '^apps/web/src/features/$1/stores/',
+        dependencyTypesNot: ['type-only', 'type-import', 'pre-compilation-only'],
+      },
+    },
+    {
+      name: 'shared-service-not-to-store-runtime',
+      comment: 'shared の services は stores を実行時に import してはならない（型のみ許可）',
+      severity: 'error',
+      from: { path: '^apps/web/src/shared/services/' },
+      to: {
+        path: '^apps/web/src/shared/stores/',
+        dependencyTypesNot: ['type-only', 'type-import', 'pre-compilation-only'],
+      },
+    },
 
     // ── 一般ルール ──────────────────────────────────────────────────────
     {

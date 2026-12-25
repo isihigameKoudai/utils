@@ -3,7 +3,7 @@ import type { Collection as ChromaCollection } from '@utils/modules/db/chroma';
 import { defineChroma, defineChromaFromUrl } from '@utils/modules/db/chroma';
 
 import { geminiApi } from '../api';
-import type { InputMode } from '../models/databaseItem';
+import type { InputMode } from '../domains/models/databaseItem';
 import {
 	createDatabaseService,
 	createEmbeddingService,

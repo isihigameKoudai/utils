@@ -7,7 +7,7 @@ import {
 	VisualDetection,
 } from '@utils/modules/tensorflow';
 
-import { DETECTOR_OPACITY } from '../constants';
+import { DETECTOR_OPACITY } from '../domains/constants';
 
 type DetectorViewProps = {
 	opacity?: number;

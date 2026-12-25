@@ -4,7 +4,7 @@ import { styled } from '@utils/modules/ui/styled';
 
 import { BillList } from '../ui/BillList';
 import { Header } from '../ui/Header';
-import { BRAND } from '../constants/brand';
+import { BRAND } from '../domains/constants/brand';
 import { BillStore } from '../stores/billStore';
 
 const Container = styled('div')({
