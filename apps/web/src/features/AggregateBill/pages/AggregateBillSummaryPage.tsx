@@ -1,8 +1,8 @@
 import { styled } from '@utils/modules/ui/styled';
 
-import { BillBarChart } from '../components/BillBarChart';
-import { BillList } from '../components/BillList';
-import { Header } from '../components/Header';
+import { BillBarChart } from '../ui/BillBarChart';
+import { BillList } from '../ui/BillList';
+import { Header } from '../ui/Header';
 import { BillSummaryStore } from '../stores/billSummaryStore';
 
 const Container = styled('div')({

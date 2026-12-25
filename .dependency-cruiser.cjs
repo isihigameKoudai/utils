@@ -7,7 +7,7 @@
 const LAYER_LEVELS = [
   ['constants'], // 0: 定数・型（最下層）
   ['api', 'modules'], // 1: データアクセス / ロジック
-  ['components', 'ui'], // 2: UI コンポーネント
+  ['ui'], // 2: UI コンポーネント
   ['layouts'], // 3: レイアウト
   ['pages'], // 4: ページ（最上層）
 ];

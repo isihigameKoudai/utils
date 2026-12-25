@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 
 import { styled } from '@utils/modules/ui/styled';
 
-import { BillList } from '../components/BillList';
-import { Header } from '../components/Header';
+import { BillList } from '../ui/BillList';
+import { Header } from '../ui/Header';
 import { BRAND } from '../constants/brand';
 import { BillStore } from '../stores/billStore';
 

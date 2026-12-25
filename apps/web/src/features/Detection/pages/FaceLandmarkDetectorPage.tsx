@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { FaceLandmarkDetection } from '@utils/modules/tensorflow';
 
-import FaceMesh, { type Face } from '../components/FaceMesh';
+import FaceMesh, { type Face } from '../ui/FaceMesh';
 
 export default function FaceLandmarkDetectorPage() {
 	const [isShow, setIsShow] = useState<boolean>(true);

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import { CryptoChart } from '../../components/CryptoChart';
+import { CryptoChart } from '../../ui/CryptoChart';
 import { SYMBOLS, TIMEFRAME, type TokenSymbol } from '../../constants';
 import { useTrade } from '../../hooks/useTrade';
 

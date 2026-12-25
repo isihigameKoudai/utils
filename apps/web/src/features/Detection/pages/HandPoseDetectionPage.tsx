@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 
 import { HandPoseDetection } from '@utils/modules/tensorflow/HandPoseDetection';
 
-import { HandPoseDetectionView } from '../components/HandPoseDetectionView';
-import type { Hand } from '../components/HandPoseDetectionView/type';
+import { HandPoseDetectionView } from '../ui/HandPoseDetectionView';
+import type { Hand } from '../ui/HandPoseDetectionView/type';
 
 const HandPoseDetectionPage = () => {
 	const videoRef = useRef<HTMLVideoElement>(null);

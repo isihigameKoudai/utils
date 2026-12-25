@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { type Pose, PoseDetection } from '@utils/modules/tensorflow';
 
-import { PoseDetectionView } from '../components/PoseDetectionView';
+import { PoseDetectionView } from '../ui/PoseDetectionView';
 
 const PoseDetectionPage = () => {
 	const videoRef = useRef<HTMLVideoElement>(null);
