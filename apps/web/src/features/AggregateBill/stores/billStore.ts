@@ -14,8 +14,8 @@ import {
 } from '@utils/modules/i-state';
 import { fromEntries } from '@utils/core/object';
 
-import { BRAND } from '../constants/brand';
-import { Bill, type BillProps } from '../models/Bill';
+import { BRAND } from '../domains/constants/brand';
+import { Bill, type BillProps } from '../domains/models/Bill';
 import type { Brand } from '../types/brand';
 
 import { normalizeBrandRows } from './normalizer';

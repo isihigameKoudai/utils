@@ -1,2 +1,2 @@
-export type { DetectedObject, RenderCallBack } from './type';
+export type { DetectedObject } from './type';
 export { VisualDetection } from './VisualDetection';

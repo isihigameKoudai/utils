@@ -1,6 +1,6 @@
 import type { ActionsProps } from '@utils/modules/i-state';
 
-import type { EmbeddingResultParams } from '../../models/embeddingResult';
+import type { EmbeddingResultParams } from '../../domains/models/embeddingResult';
 
 import type { queries } from './queries';
 import type { EmbeddingState } from './type';

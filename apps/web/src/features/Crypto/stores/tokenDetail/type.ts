@@ -1,4 +1,4 @@
-import type { MultiTimeframe, TokenSymbol } from '../../constants';
+import type { MultiTimeframe, TokenSymbol } from '../../domains/constants';
 import type { Trade } from '../../shared/CryptoChart/model/CandleStick';
 
 export type TokenDetailChartData = Partial<Record<MultiTimeframe, Trade[]>>;

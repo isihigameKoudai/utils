@@ -1,5 +1,5 @@
-import { SpreadsheetGrid } from '../../components/SpreadsheetGrid';
-import { Toolbar } from '../../components/Toolbar';
+import { SpreadsheetGrid } from '../../ui/SpreadsheetGrid';
+import { Toolbar } from '../../ui/Toolbar';
 
 import { Page, Title } from './style';
 

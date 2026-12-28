@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 
 import { tokenDetailApi } from '../api/tokenDetail';
-import type { TokenSymbol } from '../constants';
+import type { TokenSymbol } from '../domains/constants';
 import { createTokenDetailService } from '../services/tokenDetail';
 import { TokenDetailStore } from '../stores/tokenDetail';
 

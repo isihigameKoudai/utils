@@ -2,7 +2,7 @@ import type { CandlestickData, UTCTimestamp } from 'lightweight-charts';
 
 import type { QueriesProps } from '@utils/modules/i-state';
 
-import { type MultiTimeframe, TIMEFRAME } from '../../constants';
+import { type MultiTimeframe, TIMEFRAME } from '../../domains/constants';
 import { toCandlestickData } from '../../shared/CryptoChart/model/CandleStick';
 
 import type { TokenDetailState } from './type';

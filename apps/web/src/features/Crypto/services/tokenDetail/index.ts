@@ -1,4 +1,4 @@
-import { MULTI_TIMEFRAMES, type TokenSymbol } from '../../constants';
+import { MULTI_TIMEFRAMES, type TokenSymbol } from '../../domains/constants';
 import type {
 	TokenDetailErrorState,
 	TokenDetailLoadingState,

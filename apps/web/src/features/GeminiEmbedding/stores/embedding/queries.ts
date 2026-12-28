@@ -4,7 +4,7 @@ import {
 	createEmbeddingResult,
 	type EmbeddingResult,
 	isEmbeddingResultEmpty,
-} from '../../models/embeddingResult';
+} from '../../domains/models/embeddingResult';
 
 import type { EmbeddingState } from './type';
 

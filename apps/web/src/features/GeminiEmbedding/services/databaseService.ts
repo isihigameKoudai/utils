@@ -5,9 +5,12 @@ import type {
 } from '@utils/modules/db/chroma';
 import { cosineSimilarity } from '@utils/core/math';
 
-import type { DatabaseItemParams, InputMode } from '../models/databaseItem';
-import { createDatabaseItemParams } from '../models/databaseItem';
-import type { EmbeddingResultParams } from '../models/embeddingResult';
+import type {
+	DatabaseItemParams,
+	InputMode,
+} from '../domains/models/databaseItem';
+import { createDatabaseItemParams } from '../domains/models/databaseItem';
+import type { EmbeddingResultParams } from '../domains/models/embeddingResult';
 import type { DatabaseStore } from '../stores/database';
 
 type DatabaseActions = ReturnType<typeof DatabaseStore.useStore>['actions'];

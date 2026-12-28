@@ -1,6 +1,9 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 
-import { SYMBOLS, type TokenSymbol } from '../../features/Crypto/constants';
+import {
+	SYMBOLS,
+	type TokenSymbol,
+} from '../../features/Crypto/domains/constants';
 import { TokenDetailPage } from '../../features/Crypto/pages/TokenDetail';
 
 const isSymbol = (token: string): token is TokenSymbol =>

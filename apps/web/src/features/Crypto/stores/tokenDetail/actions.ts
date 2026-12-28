@@ -5,7 +5,7 @@ import {
 	MULTI_TIMEFRAMES,
 	type MultiTimeframe,
 	type TokenSymbol,
-} from '../../constants';
+} from '../../domains/constants';
 
 import type { queries } from './queries';
 import type {

@@ -10,4 +10,4 @@ export const DatabaseStore = defineStore({
 	actions,
 });
 
-export type { ChromaStatus, DatabaseState } from './type';
+export type { ChromaStatus } from './type';

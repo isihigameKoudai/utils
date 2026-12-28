@@ -7,8 +7,8 @@ import vertex from '@utils/modules/glsl/vertex.vert?raw';
 import ShaderCanvas from '@utils/modules/ShaderCanvas';
 import type { DetectedObject } from '@utils/modules/tensorflow';
 
-import DetectorView from '../components/DetectorView';
-import { DETECTOR_OPACITY } from '../constants';
+import DetectorView from '../ui/DetectorView';
+import { DETECTOR_OPACITY } from '../domains/constants';
 import fragment from '../shaders/fragment.frag?raw';
 
 const MeltTheBorderPage: React.FC = () => {

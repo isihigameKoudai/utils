@@ -1,4 +1,4 @@
-import type { DatabaseItemParams } from '../../models/databaseItem';
+import type { DatabaseItemParams } from '../../domains/models/databaseItem';
 
 export type ChromaStatus =
 	| 'disconnected'

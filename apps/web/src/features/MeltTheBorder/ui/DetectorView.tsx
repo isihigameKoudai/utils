@@ -1,13 +1,13 @@
 import type React from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import VisualDetectionView from '@/features/Detection/components/VisualDetectionView';
+import VisualDetectionView from '@/shared/ui/VisualDetectionView';
 import {
 	type DetectedObject,
 	VisualDetection,
 } from '@utils/modules/tensorflow';
 
-import { DETECTOR_OPACITY } from '../constants';
+import { DETECTOR_OPACITY } from '../domains/constants';
 
 type DetectorViewProps = {
 	opacity?: number;

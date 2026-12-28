@@ -3,7 +3,7 @@ import type { Dayjs } from 'dayjs';
 import { csv2array, fetchFiles } from '@utils/core/file/file';
 import { defineStore } from '@utils/modules/i-state';
 
-import { Bill, type BillProps } from '../models/Bill';
+import { Bill, type BillProps } from '../domains/models/Bill';
 
 import type { SortKey, SortOrder } from './type';
 

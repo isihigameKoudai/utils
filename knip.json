@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": [
+    "packages/modules/db/chroma/dummy-embed.ts",
+    "**/*.tla.ts"
+  ],
+  "ignoreDependencies": [
+    "@swc/core",
+    "@0no-co/react-tla",
+    "tla"
+  ]
+}

@@ -1,4 +1,4 @@
-export type Keypoint = {
+type Keypoint = {
 	x: number;
 	y: number;
 	name?: string;
