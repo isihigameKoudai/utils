@@ -85,7 +85,7 @@ export const defineStore = <
 		actions: actionFns = {} as A,
 	} = config;
 
-	const store = create<{
+	const useZustandStore = create<{
 		state: S;
 		dispatch: Dispatch<S>;
 	}>((set) => ({
@@ -112,7 +112,7 @@ export const defineStore = <
 			key as keyof A,
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			((...args: any[]) => {
-				const { state, dispatch } = store.getState();
+				const { state, dispatch } = useZustandStore.getState();
 				const queries = computeQueries(state);
 				// eslint-disable-next-line @typescript-eslint/no-unsafe-argument
 				return fn({ state, queries, dispatch }, ...args);
@@ -122,7 +122,7 @@ export const defineStore = <
 
 	// ストアを使用するためのフック（型情報を保持）
 	const useStore = () => {
-		const { state } = store();
+		const { state } = useZustandStore();
 
 		const queries = useMemo(() => computeQueries(state), [state]);
 
