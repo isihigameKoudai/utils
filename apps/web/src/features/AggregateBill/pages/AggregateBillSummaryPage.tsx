@@ -32,6 +32,16 @@ const Button = styled('button')({
 	},
 });
 
+const SaveButton = styled('button')({
+	padding: '0.5rem 1rem',
+	backgroundColor: '#4caf50',
+	color: 'white',
+	border: 'none',
+	borderRadius: '4px',
+	cursor: 'pointer',
+	fontSize: '1rem',
+});
+
 const AggregateBillSummaryPage = () => {
 	const { queries, actions } = BillSummaryStore.useStore();
 
@@ -77,6 +87,14 @@ const AggregateBillSummaryPage = () => {
 					>
 						月ごとに集計
 					</Button>
+					<SaveButton
+						type="button"
+						disabled={queries.isEmptySummaryRecords}
+						onClick={() => actions.saveStoreSummaryRecords()}
+						style={{ opacity: queries.isEmptySummaryRecords ? 0.5 : 1 }}
+					>
+						店舗別集計CSVを保存
+					</SaveButton>
 				</ButtonGroup>
 				{queries.isEmptySummaryRecords ? (
 					<div>データがありません</div>
