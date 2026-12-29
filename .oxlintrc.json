@@ -24,7 +24,12 @@
     "react/invariant": "error",
     "react/use-memo": "error",
     "react/void-use-memo": "error",
-    "react/preserve-manual-memoization": "error"
+    "react/preserve-manual-memoization": "error",
+    "react/hooks": "error",
+    "react/set-state-in-render": "error",
+    "react/set-state-in-effect": "error",
+    "react/no-deriving-state-in-effects": "error",
+    "react/rule-suppression": "error"
   },
   "ignorePatterns": [
     "dist",
