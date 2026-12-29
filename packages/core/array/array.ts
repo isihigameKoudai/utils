@@ -58,7 +58,7 @@ export const sortByKey = <
 	key: keyof T,
 	order: 'desc' | 'asc',
 ): T[] => {
-	return arr.sort((a, b) => {
+	return arr.toSorted((a, b) => {
 		if (a[key] < b[key]) {
 			return order === 'desc' ? 1 : -1;
 		}
@@ -109,7 +109,7 @@ export const sumByKey = <
 
 	// Mapを配列に変換し、キーでソート
 	return Array.from(sumMap.entries())
-		.sort(([a], [b]) => a.localeCompare(b))
+		.toSorted(([a], [b]) => a.localeCompare(b))
 		.map(([key, value]) => ({
 			[String(orderKey)]: key as T[keyof T],
 			[String(numKey)]: value,

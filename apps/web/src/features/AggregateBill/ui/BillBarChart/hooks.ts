@@ -46,13 +46,13 @@ export const useBillChartData = (
 
 		// ソート順序に応じてデータを並び替え
 		if (sortOrder === 'asc') {
-			return [...mapped].sort((a, b) => a.amount - b.amount);
+			return mapped.toSorted((a, b) => a.amount - b.amount);
 		}
 		if (sortOrder === 'desc') {
-			return [...mapped].sort((a, b) => b.amount - a.amount);
+			return mapped.toSorted((a, b) => b.amount - a.amount);
 		}
 		// 元の順序に戻す
-		return [...mapped].sort((a, b) => a.originalIndex - b.originalIndex);
+		return mapped.toSorted((a, b) => a.originalIndex - b.originalIndex);
 	}, [bills, groupingType, sortOrder]);
 
 	return { data, sortOrder, setSortOrder };
@@ -75,9 +75,9 @@ export const useTop20Indices = (
 		}
 
 		// 金額で降順ソートしてインデックスを取得
-		const sortedByAmount = [...data]
+		const sortedByAmount = data
 			.map((item, index) => ({ ...item, currentIndex: index }))
-			.sort((a, b) => b.amount - a.amount);
+			.toSorted((a, b) => b.amount - a.amount);
 
 		const top20Count = Math.ceil(data.length * TOP_PERCENTAGE);
 		const top20Set = new Set<number>();

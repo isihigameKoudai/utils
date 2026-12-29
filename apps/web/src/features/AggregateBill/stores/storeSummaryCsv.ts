@@ -22,7 +22,7 @@ export const buildStoreSummaryRows = (records: Bill[]): StoreSummaryRow[] => {
 	return Array.from(totals.entries(), ([store, amount]) => ({
 		store,
 		amount,
-	})).sort((a, b) => b.amount - a.amount);
+	})).toSorted((a, b) => b.amount - a.amount);
 };
 
 /**

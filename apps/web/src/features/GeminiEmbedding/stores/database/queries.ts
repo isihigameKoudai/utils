@@ -27,7 +27,7 @@ export const queries = {
 			similarity: item.similarity,
 		}));
 
-		return [...results].sort((a, b) => {
+		return results.toSorted((a, b) => {
 			if (state.searchOrder === 'closest') {
 				return b.similarity - a.similarity;
 			} else {
