@@ -28,8 +28,9 @@ const Scene: React.FC<Props> = ({
 	const $shaderRef = useRef<THREE.Mesh>(null);
 
 	useFrame((state, delta, frame) => {
-		// eslint-disable-next-line react-hooks/immutability
-		shaderMaterialArgs.uniforms.time = { value: state.clock.getElapsedTime() };
+		// three.js の uniform.value はフレーム毎の更新が意図された API のため、意図的なミューテーション
+		// eslint-disable-next-line react/immutability
+		shaderMaterialArgs.uniforms.time.value = state.clock.getElapsedTime();
 		// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
 		shaderMaterialArgs.uniforms.resolution.value.set(
 			window.innerWidth,
