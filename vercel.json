@@ -4,6 +4,14 @@
   "outputDirectory": "apps/web/dist",
   "rewrites": [
     {
+      "source": "/binance/:path*",
+      "destination": "https://api.binance.com/:path*"
+    },
+    {
+      "source": "/gmo/:path*",
+      "destination": "https://api.coin.z.com/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/"
     }
