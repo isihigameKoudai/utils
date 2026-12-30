@@ -8,6 +8,12 @@ type Props = {
 	vertexShader: THREE.ShaderMaterialParameters['vertexShader'];
 	fragmentShader: THREE.ShaderMaterialParameters['fragmentShader'];
 	requestFrame?: RenderCallback;
+	/**
+	 * マテリアルが保持する実体の uniforms を親へ共有するための ref。
+	 * R3F は渡した uniforms をマテリアル内部にコピーするため、外部から
+	 * uniform.value を更新したい場合はこの ref 経由で行う。
+	 */
+	uniformsRef?: { current: THREE.ShaderMaterialParameters['uniforms'] | null };
 };
 
 const Scene: React.FC<Props> = ({
@@ -15,6 +21,7 @@ const Scene: React.FC<Props> = ({
 	vertexShader,
 	fragmentShader,
 	requestFrame = () => {},
+	uniformsRef,
 }) => {
 	const materialRef = useRef<THREE.ShaderMaterial>(null);
 
@@ -22,7 +29,10 @@ const Scene: React.FC<Props> = ({
 		const material = materialRef.current;
 		if (!material) return;
 
-		// three.js の uniform.value はフレーム毎の更新が意図された API のため、意図的なミューテーション
+		// マテリアル実体の uniforms を親と共有する
+		if (uniformsRef) uniformsRef.current = material.uniforms;
+
+		// three.js の uniform.value はフレーム毎の更新が意図された API
 		material.uniforms.time.value = state.clock.getElapsedTime();
 		material.uniforms.resolution.value.set(
 			window.innerWidth,
