@@ -1,7 +1,7 @@
 import { Canvas, type RenderCallback, useFrame } from '@react-three/fiber';
 import type React from 'react';
-import { useMemo, useRef } from 'react';
-import * as THREE from 'three';
+import { useRef } from 'react';
+import type * as THREE from 'three';
 
 type Props = {
 	uniforms: THREE.ShaderMaterialParameters['uniforms'];
@@ -16,23 +16,15 @@ const Scene: React.FC<Props> = ({
 	fragmentShader,
 	requestFrame = () => {},
 }) => {
-	const shaderMaterialArgs = useMemo(
-		() =>
-			new THREE.ShaderMaterial({
-				uniforms,
-				vertexShader,
-				fragmentShader,
-			}),
-		[uniforms, vertexShader, fragmentShader],
-	);
-	const $shaderRef = useRef<THREE.Mesh>(null);
+	const materialRef = useRef<THREE.ShaderMaterial>(null);
 
 	useFrame((state, delta, frame) => {
+		const material = materialRef.current;
+		if (!material) return;
+
 		// three.js の uniform.value はフレーム毎の更新が意図された API のため、意図的なミューテーション
-		// eslint-disable-next-line react/immutability
-		shaderMaterialArgs.uniforms.time.value = state.clock.getElapsedTime();
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-		shaderMaterialArgs.uniforms.resolution.value.set(
+		material.uniforms.time.value = state.clock.getElapsedTime();
+		material.uniforms.resolution.value.set(
 			window.innerWidth,
 			window.innerHeight,
 		);
@@ -40,7 +32,7 @@ const Scene: React.FC<Props> = ({
 	});
 
 	return (
-		<mesh ref={$shaderRef}>
+		<mesh>
 			<perspectiveCamera
 				// eslint-disable-next-line react/no-unknown-property
 				args={[0, window.innerWidth / window.innerHeight, 0.1, 0]}
@@ -48,8 +40,9 @@ const Scene: React.FC<Props> = ({
 			{/* eslint-disable-next-line react/no-unknown-property */}
 			<planeGeometry args={[2, 2]} />
 			<shaderMaterial
+				ref={materialRef}
 				// eslint-disable-next-line react/no-unknown-property
-				uniforms={shaderMaterialArgs.uniforms}
+				uniforms={uniforms}
 				// eslint-disable-next-line react/no-unknown-property
 				vertexShader={vertexShader}
 				// eslint-disable-next-line react/no-unknown-property
