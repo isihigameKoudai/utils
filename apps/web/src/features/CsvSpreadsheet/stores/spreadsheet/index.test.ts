@@ -131,10 +131,17 @@ describe('queries', () => {
 describe('actions', () => {
 	describe('selectCell', () => {
 		it('selectedCell を更新する', () => {
-			const { ctx, getState } = makeCtx();
+			const { ctx, getState } = makeCtx({ rows: SAMPLE_ROWS });
 			const pos: CellPosition = { row: 2, col: 1 };
 			actions.selectCell(ctx, pos);
 			expect(getState().selectedCell).toEqual(pos);
+		});
+
+		it('境界外のセルは選択しない', () => {
+			const { ctx, getState } = makeCtx({ rows: SAMPLE_ROWS });
+			const pos: CellPosition = { row: 99, col: 99 };
+			actions.selectCell(ctx, pos);
+			expect(getState().selectedCell).toBeNull();
 		});
 	});
 

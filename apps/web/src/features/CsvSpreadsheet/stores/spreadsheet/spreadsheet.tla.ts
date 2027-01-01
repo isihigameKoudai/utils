@@ -29,6 +29,8 @@ let editingCell: Pos | null = null;
 let editValue: Cell = '';
 
 export const selectCell = (row: 0 | 1, col: 0 | 1) => {
+	if (rows[row] === undefined) return;
+	if (rows[row][col] === undefined) return;
 	selectedCell = { row, col };
 };
 
@@ -65,12 +67,14 @@ export const deleteRow = (row: 0 | 1) => {
 	if (rows.length <= 1) return;
 	rows = rows.filter((_, i) => i !== row);
 	selectedCell = null;
+	editingCell = null;
 };
 
 export const deleteColumn = (col: 0 | 1) => {
 	if ((rows[0]?.length ?? 0) <= 1) return;
 	rows = rows.map((r) => r.filter((_, i) => i !== col));
 	selectedCell = null;
+	editingCell = null;
 };
 
 /** 不変条件: 編集中のセルは必ず rows の範囲内を指す */

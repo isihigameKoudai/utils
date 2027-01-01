@@ -48,7 +48,8 @@ export const actions = {
 			console.error('CSV読み込みに失敗しました:', error);
 		}
 	},
-	selectCell({ dispatch }, pos: CellPosition) {
+	selectCell({ state, dispatch }, pos: CellPosition) {
+		if (state.rows[pos.row]?.[pos.col] === undefined) return;
 		dispatch('selectedCell', pos);
 	},
 	startEditing({ state, dispatch }, pos: CellPosition) {
@@ -94,6 +95,7 @@ export const actions = {
 			state.rows.filter((_, i) => i !== row),
 		);
 		dispatch('selectedCell', null);
+		dispatch('editingCell', null);
 	},
 	addColumn({ state, dispatch }) {
 		dispatch(
@@ -108,6 +110,7 @@ export const actions = {
 			state.rows.map((row) => row.filter((_, i) => i !== col)),
 		);
 		dispatch('selectedCell', null);
+		dispatch('editingCell', null);
 	},
 	moveRow({ state, dispatch }, { from, to }: { from: number; to: number }) {
 		if (from === to) return;
