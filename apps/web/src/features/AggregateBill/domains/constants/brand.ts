@@ -38,4 +38,9 @@ export const BRAND = {
 		label: 'ヨドバシ',
 		columns: ['利用日', '項目', '金額'],
 	},
+	paypay: {
+		value: 'paypay',
+		label: 'PayPayカード',
+		columns: ['利用日/キャンセル日', '利用店名・商品名', '当月支払金額'],
+	},
 } as const;

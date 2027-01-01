@@ -16,6 +16,7 @@ import { fromEntries } from '@utils/core/object';
 
 import { BRAND } from '../domains/constants/brand';
 import { Bill, type BillProps } from '../domains/models/Bill';
+import { downloadCsv } from '../modules/downloadCsv';
 import type { Brand } from '../types/brand';
 
 import { normalizeBrandRows } from './normalizer';
@@ -119,26 +120,10 @@ const actions = {
 				]),
 			]);
 
-			const bom = new Uint8Array([0xef, 0xbb, 0xbf]);
-			// Blobを作成してダウンロード
-			const blob = new Blob([bom, csvContent], {
-				type: 'text/csv;charset=utf-8;',
-			});
-			const link = document.createElement('a');
-
-			if (link.download !== undefined) {
-				const url = URL.createObjectURL(blob);
-				link.setAttribute('href', url);
-				link.setAttribute(
-					'download',
-					`total_records_${new Date().toISOString().split('T')[0]}.csv`,
-				);
-				link.style.visibility = 'hidden';
-				document.body.appendChild(link);
-				link.click();
-				document.body.removeChild(link);
-				URL.revokeObjectURL(url);
-			}
+			downloadCsv(
+				csvContent,
+				`total_records_${new Date().toISOString().split('T')[0]}.csv`,
+			);
 		} catch (error) {
 			console.error('CSVファイルの保存に失敗しました:', error);
 			throw error;

@@ -1,15 +1,13 @@
-import {
-	createRootRoute,
-	lazyRouteComponent,
-	Outlet,
-} from '@tanstack/react-router';
+import { lazy, Suspense } from 'react';
+import { createRootRoute, Outlet } from '@tanstack/react-router';
 
 import { RootLayout } from '@/shared/layouts/RootLayout';
 
 const TanStackRouterDevtools = import.meta.env.DEV
-	? lazyRouteComponent(
-			() => import('@tanstack/router-devtools'),
-			'TanStackRouterDevtools',
+	? lazy(() =>
+			import('@tanstack/router-devtools').then((res) => ({
+				default: res.TanStackRouterDevtools,
+			})),
 		)
 	: () => null;
 
@@ -19,7 +17,9 @@ export const Route = createRootRoute({
 			<RootLayout>
 				<Outlet />
 			</RootLayout>
-			<TanStackRouterDevtools />
+			<Suspense>
+				<TanStackRouterDevtools />
+			</Suspense>
 		</>
 	),
 });

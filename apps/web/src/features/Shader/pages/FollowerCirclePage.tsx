@@ -25,6 +25,9 @@ const FollowerCirclePage: React.FC = () => {
 		}),
 		[],
 	);
+	const uniformsRef = useRef<THREE.ShaderMaterialParameters['uniforms'] | null>(
+		null,
+	);
 
 	/**
 	 * マウス操作から追従するフォロワーカーソルを計算する
@@ -56,10 +59,14 @@ const FollowerCirclePage: React.FC = () => {
 			follower.x = (mouse.x + delay * follower.x) / (delay + 1);
 			follower.y = (mouse.y + delay * follower.y) / (delay + 1);
 
-			uniforms.x.value = follower.x;
-			// y軸調整
-			// uniforms.y.value = follower.y - window.innerHeight - 150;
-			uniforms.y.value = follower.y;
+			// マテリアル実体の uniforms を更新する（R3F は渡した uniforms をコピーするため）
+			const u = uniformsRef.current;
+			if (u) {
+				u.x.value = follower.x;
+				// y軸調整
+				// u.y.value = follower.y - window.innerHeight - 150;
+				u.y.value = follower.y;
+			}
 		}, 10);
 
 		return () => {
@@ -79,6 +86,7 @@ const FollowerCirclePage: React.FC = () => {
 		>
 			<ShaderCanvas
 				uniforms={uniforms}
+				uniformsRef={uniformsRef}
 				vertexShader={vertex}
 				fragmentShader={followerCircle}
 			/>

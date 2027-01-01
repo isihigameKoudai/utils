@@ -4,7 +4,9 @@ import { csv2array, fetchFiles } from '@utils/core/file/file';
 import { defineStore } from '@utils/modules/i-state';
 
 import { Bill, type BillProps } from '../domains/models/Bill';
+import { downloadCsv } from '../modules/downloadCsv';
 
+import { buildStoreSummaryCsv } from './storeSummaryCsv';
 import type { SortKey, SortOrder } from './type';
 
 type GroupingType = 'none' | 'store' | 'month';
@@ -106,6 +108,22 @@ export const BillSummaryStore = defineStore({
 		},
 		setGroupingType({ dispatch }, groupingType: GroupingType) {
 			dispatch('groupingType', groupingType);
+		},
+		saveStoreSummaryRecords({ state, queries }) {
+			if (queries.isEmptySummaryRecords) {
+				throw new Error('保存するデータがありません');
+			}
+
+			const records = state.summaryRecords
+				.slice(1)
+				.filter((record) => !Bill.isEmpty(record))
+				.map((record) => new Bill(record));
+
+			const csvContent = buildStoreSummaryCsv(records);
+			downloadCsv(
+				csvContent,
+				`store_summary_${new Date().toISOString().split('T')[0]}.csv`,
+			);
 		},
 	},
 });

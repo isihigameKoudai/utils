@@ -99,7 +99,7 @@ export const BillList = ({ bills }: Props) => {
 		}
 	};
 
-	const sortedBills = bills.sort((a, b) => {
+	const sortedBills = bills.toSorted((a, b) => {
 		const multiplier = sortOrder === 'asc' ? 1 : -1;
 		switch (sortKey) {
 			case 'date':

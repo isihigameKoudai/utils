@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
 import * as THREE from 'three';
 
 import vertex from '@utils/modules/glsl/vertex.vert?raw';
@@ -25,21 +25,22 @@ const AudioCirclePage: React.FC = () => {
 			value: 0.0,
 		},
 	};
+	const uniformsRef = useRef<THREE.ShaderMaterialParameters['uniforms'] | null>(
+		null,
+	);
 
 	const handleStart = useCallback(async () => {
 		await ringVisualizer.getAudioStream({ audio: true });
 		ringVisualizer.start(({ spectrumArray }) => {
 			const AUDIO_DRUMS = 512;
 			const masteredNum = spectrumArray[AUDIO_DRUMS] / 512;
-			// 512 ボーカル、ドラムなど
-			uniforms.num.value = masteredNum;
+			// 512 ボーカル、ドラムなど。マテリアル実体の uniforms を更新する
+			const u = uniformsRef.current;
+			if (u) u.num.value = masteredNum;
 		}, {});
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [
-		ringVisualizer.getAudioStream, // 512 ボーカル、ドラムなど
-		uniforms.num,
-		ringVisualizer.start,
-	]);
+	}, [ringVisualizer.getAudioStream, ringVisualizer.start]);
+
 	const handleStop = useCallback(() => {
 		ringVisualizer.stop();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -61,6 +62,7 @@ const AudioCirclePage: React.FC = () => {
 			>
 				<ShaderCanvas
 					uniforms={uniforms}
+					uniformsRef={uniformsRef}
 					vertexShader={vertex}
 					fragmentShader={AudioCircle}
 				/>
