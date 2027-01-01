@@ -23,7 +23,7 @@ import * as v from 'valibot';
  *   [10] taker buy base asset volume
  *   [11] ignore
  */
-export const klineSchema = v.tuple([
+const klineSchema = v.tuple([
 	v.number(), // 0: open time (ms)
 	v.string(), // 1: open price
 	v.string(), // 2: high price

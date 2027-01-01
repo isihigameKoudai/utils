@@ -129,11 +129,12 @@ module.exports = {
     {
       name: 'no-orphans',
       comment:
-        'どこからも参照されない孤児モジュールを警告 (テスト・ambient型定義 .d.ts は除外)',
+        'どこからも参照されない孤児モジュールを警告 (テスト・ambient型定義 .d.ts・TLAモデル・knipで除外済みの dummy-embed は除外)',
       severity: 'warn',
       from: {
         orphan: true,
-        pathNot: '\\.(test|spec)\\.[jt]sx?$|\\.d\\.ts$',
+        pathNot:
+          '\\.(test|spec)\\.[jt]sx?$|\\.d\\.ts$|\\.tla\\.ts$|dummy-embed\\.ts$',
       },
       to: {},
     },
