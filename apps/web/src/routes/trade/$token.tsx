@@ -1,22 +1,22 @@
+import * as v from 'valibot';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 
-import {
-	SYMBOLS,
-	type TokenSymbol,
-} from '../../features/Crypto/domains/constants';
+import { tokenSymbolSchema } from '../../features/Crypto/domains/models/token/scheme';
 import { TokenDetailPage } from '../../features/Crypto/pages/TokenDetail';
-
-const isSymbol = (token: string): token is TokenSymbol =>
-	SYMBOLS.includes(token.toUpperCase() as TokenSymbol);
 
 const TokenDetailRoute = () => {
 	const { token } = Route.useParams();
-	return <TokenDetailPage token={token.toUpperCase() as TokenSymbol} />;
+
+	// beforeLoad で検証済みのため、ここでは正規化のみ行う（ValiError は起きない）
+	const result = v.parse(tokenSymbolSchema, token);
+
+	return <TokenDetailPage token={result} />;
 };
 
 export const Route = createFileRoute('/trade/$token')({
 	beforeLoad: ({ params: { token } }) => {
-		if (!isSymbol(token)) {
+		const result = v.safeParse(tokenSymbolSchema, token);
+		if (!result.success) {
 			throw notFound();
 		}
 	},

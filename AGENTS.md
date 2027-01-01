@@ -226,6 +226,29 @@ import { someFunction, type SomeType } from './module';
 - ページコンポーネントは `apps/web/src/features/<Feature>/pages/` に置き、URL と 1:1 対応させる
 - テストはユニットレベルで、すべての分岐とエッジケースをカバーする
 
+## AI 駆動開発のための境界（AI が書いても壊れにくくするための契約）
+
+以下の境界は、AI エージェントによるコード生成によっても破られないように守ること。違反は CI（typecheck / lint / depcruise / tla）で機械的に検出される。
+
+### 外部 I/O の境界
+
+- 外部 API レスポンスや URL パラメータなど、型が実行時に不定な値は valibot スキーマで必ず検証してから使うこと。
+  - 生の `as T` 型アサーションで外部値を信頼しない。
+  - スキーマは `domains/models/<name>/scheme.ts` に置き、`InferOutput` を型の唯一の真実（SSOT）とする。
+- モデルのスキーマ作成は既存パターン（`features/GeminiEmbedding/domains/models/**/scheme.ts`、`features/Crypto/domains/models/**/scheme.ts`）に倣うこと。
+
+### 状態（store）と形式検証の境界
+
+- store（zustand / i-state）の状態遷移を変更するときは、その store の TLA モデル（`*.tla.ts`）を対で更新・追加すること。不変条件（境界外のセル選択・空になってはならない行数など）を壊す変更は `pnpm verify:tla` で検出される。
+
+### 生成物（コード生成）の整合性
+
+- TanStack Router の生成物（`apps/web/src/generated/routeTree.gen.ts` 等）を手で編集しない。ルートを追加・変更したら生成コマンドで更新し、生成物が古いままの PR を出さないこと。
+
+### 生 I/O の配置
+
+- chromadb / @google/genai / mediapipe / fetch などの生 I/O は、`packages/modules` か各 feature の `api/`・`services/` に集約し、`hooks` や `ui` から直接呼び出さない。
+
 ## クイックチェックリスト
 
 計画 → 読む → 検証 → 実装 → テスト → 振り返り
