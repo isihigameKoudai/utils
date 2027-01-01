@@ -1,7 +1,8 @@
 import api from '@utils/core/api';
 import { apiMap } from '@utils/domains/apis/config';
 
-import type { Trade } from '../shared/CryptoChart/model/CandleStick';
+import type { Trade } from '../domains/models/trade/scheme';
+import { klineListSchema } from '../domains/models/trade/scheme';
 
 interface CryptoListParams {
 	symbol: string;
@@ -26,13 +27,21 @@ interface CryptoListParams {
 
 type CryptoList = Trade[];
 
+/**
+ * Binance の klines API からローソク足データを取得し、
+ * レスポンスを valibot スキーマで検証してから返す。
+ *
+ * `api.get` のスキーマ版オーバーロードにより、型アサーションに頼らず
+ * `InferOutput` として型安全に返る。検証に失敗した場合は ValiError を
+ * throw し、不正な値が store へ流れ込むのを防ぐ。
+ */
 export const fetchTradeDataList = async ({
 	symbol,
 	baseSymbol = 'USDT',
 	interval,
 }: CryptoListParams): Promise<CryptoList> => {
-	const response = await api.get<CryptoList>(
+	return api.get(
+		klineListSchema,
 		`${apiMap.binance.url}/api/v3/klines?symbol=${symbol}${baseSymbol}&interval=${interval}&limit=1000`,
 	);
-	return response;
 };
