@@ -40,3 +40,6 @@ export const klineSchema = v.tuple([
 
 /** klines レスポンス全体（`Trade` の配列）を検証するスキーマ */
 export const klineListSchema = v.array(klineSchema);
+
+/** 1 ローソク足。スキーマの出力型を唯一の真実とする */
+export type Trade = v.InferOutput<typeof klineSchema>;
