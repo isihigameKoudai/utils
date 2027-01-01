@@ -5,12 +5,8 @@ import { tokenSymbolSchema } from '../../features/Crypto/domains/models/token/sc
 import { TokenDetailPage } from '../../features/Crypto/pages/TokenDetail';
 
 const TokenDetailRoute = () => {
-	const { token } = Route.useParams();
-
-	// beforeLoad で検証済みのため、ここでは正規化のみ行う（ValiError は起きない）
-	const result = v.parse(tokenSymbolSchema, token);
-
-	return <TokenDetailPage token={result} />;
+	const { token } = Route.useRouteContext();
+	return <TokenDetailPage token={token} />;
 };
 
 export const Route = createFileRoute('/trade/$token')({
@@ -19,6 +15,8 @@ export const Route = createFileRoute('/trade/$token')({
 		if (!result.success) {
 			throw notFound();
 		}
+		// 正規化済みの値を context に載せ、コンポーネント側での再パースを省く
+		return { token: result.output };
 	},
 	notFoundComponent: () => {
 		return <p>このトークンは対応していません</p>;
