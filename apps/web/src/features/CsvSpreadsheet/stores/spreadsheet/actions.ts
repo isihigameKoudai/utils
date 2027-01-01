@@ -86,7 +86,10 @@ export const actions = {
 	},
 	addRow({ state, dispatch }) {
 		const colCount = state.rows[0]?.length ?? 1;
-		dispatch('rows', [...state.rows, new Array<string>(colCount).fill('')]);
+		dispatch('rows', [
+			...state.rows,
+			Array.from({ length: colCount }, () => ''),
+		]);
 	},
 	deleteRow({ state, dispatch }, { row }: { row: number }) {
 		if (state.rows.length <= 1) return;
