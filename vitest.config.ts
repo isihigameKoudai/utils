@@ -21,5 +21,17 @@ export default defineConfig({
   },
   test: {
     include: ['packages/**/*.test.{ts,tsx}', 'apps/**/*.test.{ts,tsx}'],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json-summary', 'html'],
+      include: ['packages/**/*.{ts,tsx}', 'apps/**/*.{ts,tsx}'],
+      exclude: [
+        '**/*.test.{ts,tsx}',
+        '**/*.tla.ts',
+        'apps/web/src/generated/**',
+        'apps/web/src/routes/**',
+        'packages/modules/db/chroma/dummy-embed.ts',
+      ],
+    },
   },
 });
