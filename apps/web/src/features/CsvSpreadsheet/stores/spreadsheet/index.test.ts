@@ -3,20 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Dispatch } from '@utils/modules/i-state';
 
 import { parseCsvRows } from '../../domains/csv';
-import {
-	cellExists,
-	clearCell,
-	commitEdit,
-	addColumn,
-	addRow,
-	deleteColumn,
-	deleteRow,
-	moveColumn,
-	moveRow,
-	selectCell,
-	setDraft,
-	startEditing,
-} from '../../domains/spreadsheet';
+import { reducer } from '../../domains/spreadsheet';
 import {
 	actions,
 	type CellPosition,
@@ -94,37 +81,26 @@ describe('serializeCell', () => {
 	});
 });
 
-describe('純粋関数（domains/spreadsheet）', () => {
-	describe('cellExists', () => {
-		it('範囲内のセルは true を返す', () => {
-			expect(cellExists(SAMPLE_ROWS, { row: 1, col: 2 })).toBe(true);
-		});
-
-		it('範囲外のセルは false を返す', () => {
-			expect(cellExists(SAMPLE_ROWS, { row: 99, col: 0 })).toBe(false);
-			expect(cellExists(SAMPLE_ROWS, { row: 0, col: 99 })).toBe(false);
-		});
-	});
-
+describe('reducer（純粋な状態遷移）', () => {
 	describe('selectCell', () => {
 		it('実在するセルを選択する', () => {
 			expect(
-				selectCell(SAMPLE_ROWS, { kind: 'idle' }, { row: 2, col: 1 }),
+				reducer.selectCell(SAMPLE_ROWS, { kind: 'idle' }, { row: 2, col: 1 }),
 			).toEqual({ kind: 'selected', cell: { row: 2, col: 1 } });
 		});
 
 		it('範囲外なら現在の状態を変えない', () => {
 			const current = { kind: 'selected' as const, cell: { row: 0, col: 0 } };
-			expect(selectCell(SAMPLE_ROWS, current, { row: 99, col: 99 })).toBe(
-				current,
-			);
+			expect(
+				reducer.selectCell(SAMPLE_ROWS, current, { row: 99, col: 99 }),
+			).toBe(current);
 		});
 	});
 
 	describe('startEditing', () => {
 		it('実在するセルの下書きを既存値で開始する', () => {
 			expect(
-				startEditing(SAMPLE_ROWS, { kind: 'idle' }, { row: 1, col: 0 }),
+				reducer.startEditing(SAMPLE_ROWS, { kind: 'idle' }, { row: 1, col: 0 }),
 			).toEqual({
 				kind: 'editing',
 				cell: { row: 1, col: 0 },
@@ -134,22 +110,23 @@ describe('純粋関数（domains/spreadsheet）', () => {
 
 		it('範囲外なら開始しない', () => {
 			expect(
-				startEditing(SAMPLE_ROWS, { kind: 'idle' }, { row: 99, col: 99 }),
+				reducer.startEditing(
+					SAMPLE_ROWS,
+					{ kind: 'idle' },
+					{ row: 99, col: 99 },
+				),
 			).toEqual({ kind: 'idle' });
 		});
 	});
 
 	describe('setDraft', () => {
 		it('編集中なら下書きを更新する', () => {
-			const editing = startEditing(
+			const editing = reducer.startEditing(
 				SAMPLE_ROWS,
 				{ kind: 'idle' },
-				{
-					row: 1,
-					col: 0,
-				},
+				{ row: 1, col: 0 },
 			);
-			expect(setDraft(editing, '変更後')).toEqual({
+			expect(reducer.setDraft(editing, '変更後')).toEqual({
 				kind: 'editing',
 				cell: { row: 1, col: 0 },
 				draft: '変更後',
@@ -158,13 +135,13 @@ describe('純粋関数（domains/spreadsheet）', () => {
 
 		it('編集中でなければ no-op', () => {
 			const selected = { kind: 'selected' as const, cell: { row: 0, col: 0 } };
-			expect(setDraft(selected, 'x')).toBe(selected);
+			expect(reducer.setDraft(selected, 'x')).toBe(selected);
 		});
 	});
 
 	describe('commitEdit', () => {
 		it('下書きをセルへ書き込み、選択状態に戻す', () => {
-			const { rows, edit } = commitEdit(SAMPLE_ROWS, {
+			const { rows, edit } = reducer.commitEdit(SAMPLE_ROWS, {
 				kind: 'editing',
 				cell: { row: 1, col: 0 },
 				draft: '田中一郎',
@@ -175,7 +152,7 @@ describe('純粋関数（domains/spreadsheet）', () => {
 		});
 
 		it('編集中でなければ rows を書き換えない', () => {
-			const { rows, edit } = commitEdit(SAMPLE_ROWS, { kind: 'idle' });
+			const { rows, edit } = reducer.commitEdit(SAMPLE_ROWS, { kind: 'idle' });
 			expect(rows).toBe(SAMPLE_ROWS);
 			expect(edit).toEqual({ kind: 'idle' });
 		});
@@ -183,26 +160,26 @@ describe('純粋関数（domains/spreadsheet）', () => {
 
 	describe('deleteRow / deleteColumn', () => {
 		it('最後の 1 行は削除しない', () => {
-			expect(deleteRow([['a']], 0)).toEqual([['a']]);
+			expect(reducer.deleteRow([['a']], 0)).toEqual([['a']]);
 		});
 
 		it('最後の 1 列は削除しない', () => {
-			expect(deleteColumn([['a'], ['b']], 0)).toEqual([['a'], ['b']]);
+			expect(reducer.deleteColumn([['a'], ['b']], 0)).toEqual([['a'], ['b']]);
 		});
 	});
 
 	describe('moveRow / moveColumn', () => {
 		it('from === to なら元の配列を返す', () => {
-			expect(moveRow(SAMPLE_ROWS, 1, 1)).toBe(SAMPLE_ROWS);
-			expect(moveColumn(SAMPLE_ROWS, 1, 1)).toBe(SAMPLE_ROWS);
+			expect(reducer.moveRow(SAMPLE_ROWS, 1, 1)).toBe(SAMPLE_ROWS);
+			expect(reducer.moveColumn(SAMPLE_ROWS, 1, 1)).toBe(SAMPLE_ROWS);
 		});
 
 		it('行移動', () => {
-			expect(moveRow(SAMPLE_ROWS, 0, 2)[0][0]).toBe('山田太郎');
+			expect(reducer.moveRow(SAMPLE_ROWS, 0, 2)[0][0]).toBe('山田太郎');
 		});
 
 		it('列移動', () => {
-			expect(moveColumn(SAMPLE_ROWS, 0, 2)[0]).toEqual([
+			expect(reducer.moveColumn(SAMPLE_ROWS, 0, 2)[0]).toEqual([
 				'年齢',
 				'職業',
 				'名前',
@@ -212,17 +189,24 @@ describe('純粋関数（domains/spreadsheet）', () => {
 
 	describe('clearCell / addRow / addColumn', () => {
 		it('clearCell は対象セルのみ空文字にする', () => {
-			expect(clearCell(SAMPLE_ROWS, { row: 1, col: 2 })[1][2]).toBe('');
-			expect(clearCell(SAMPLE_ROWS, { row: 1, col: 2 })[0][0]).toBe('名前');
+			expect(reducer.clearCell(SAMPLE_ROWS, { row: 1, col: 2 })[1][2]).toBe('');
+			expect(reducer.clearCell(SAMPLE_ROWS, { row: 1, col: 2 })[0][0]).toBe(
+				'名前',
+			);
 		});
 
 		it('addRow は列数に合わせた空行を追加する', () => {
-			expect(addRow(SAMPLE_ROWS)).toHaveLength(4);
-			expect(addRow(SAMPLE_ROWS)[3]).toEqual(['', '', '']);
+			expect(reducer.addRow(SAMPLE_ROWS)).toHaveLength(4);
+			expect(reducer.addRow(SAMPLE_ROWS)[3]).toEqual(['', '', '']);
 		});
 
 		it('addColumn は全行に空列を追加する', () => {
-			expect(addColumn(SAMPLE_ROWS)[0]).toEqual(['名前', '年齢', '職業', '']);
+			expect(reducer.addColumn(SAMPLE_ROWS)[0]).toEqual([
+				'名前',
+				'年齢',
+				'職業',
+				'',
+			]);
 		});
 	});
 });

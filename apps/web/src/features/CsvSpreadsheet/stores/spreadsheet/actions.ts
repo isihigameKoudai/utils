@@ -2,80 +2,67 @@ import { fetchFiles, readCsvFileAsText } from '@utils/core/file';
 import type { ActionsProps } from '@utils/modules/i-state';
 
 import { parseCsvRows, rowsToCsv, serializeCell } from '../../domains/csv';
-import {
-	addColumn,
-	addRow,
-	cancelEdit,
-	clearCell,
-	commitEdit,
-	deleteColumn,
-	deleteRow,
-	moveColumn,
-	moveRow,
-	selectCell,
-	setDraft,
-	startEditing,
-} from '../../domains/spreadsheet';
-import type { queries } from './queries';
+import { reducer } from '../../domains/spreadsheet';
 import type {
 	CellPosition,
 	CsvSpreadsheetState,
 } from '../../domains/spreadsheet';
+import type { queries } from './queries';
 
 /**
  * ストアの action は「薄い境界」。
  *
  * ドメインの決定（どう遷移するか・どう並べ替えるか）はすべて
- * domains/spreadsheet.ts の純粋関数が担い、ここではその結果を
- * dispatch するか、副作用（ファイルダイアログ・Blob/ダウンロード）を
- * 実行するだけに留める。
+ * domains/spreadsheet/reducer.ts の純粋関数（reducer）が担い、
+ * ここではその結果を dispatch するか、副作用（ファイルダイアログ・
+ * Blob/ダウンロード）を実行するだけに留める。
  */
 export const actions = {
 	selectCell({ state, dispatch }, pos: CellPosition) {
-		dispatch('edit', selectCell(state.rows, state.edit, pos));
+		dispatch('edit', reducer.selectCell(state.rows, state.edit, pos));
 	},
 	startEditing({ state, dispatch }, pos: CellPosition) {
-		dispatch('edit', startEditing(state.rows, state.edit, pos));
+		dispatch('edit', reducer.startEditing(state.rows, state.edit, pos));
 	},
 	setEditValue({ state, dispatch }, value: string) {
-		dispatch('edit', setDraft(state.edit, value));
+		dispatch('edit', reducer.setDraft(state.edit, value));
 	},
 	commitEdit({ state, dispatch }) {
 		if (state.edit.kind !== 'editing') return;
-		const { rows, edit } = commitEdit(state.rows, state.edit);
+		const { rows, edit } = reducer.commitEdit(state.rows, state.edit);
 		dispatch('rows', rows);
 		dispatch('edit', edit);
 	},
 	cancelEdit({ state, dispatch }) {
-		dispatch('edit', cancelEdit(state.edit));
+		dispatch('edit', reducer.cancelEdit(state.edit));
 	},
 	clearCell({ state, dispatch }, pos: CellPosition) {
-		dispatch('rows', clearCell(state.rows, pos));
+		dispatch('rows', reducer.clearCell(state.rows, pos));
 	},
 	addRow({ state, dispatch }) {
-		dispatch('rows', addRow(state.rows));
+		dispatch('rows', reducer.addRow(state.rows));
 	},
 	deleteRow({ state, dispatch }, { row }: { row: number }) {
 		if (state.rows.length <= 1) return;
-		dispatch('rows', deleteRow(state.rows, row));
+		dispatch('rows', reducer.deleteRow(state.rows, row));
 		dispatch('edit', { kind: 'idle' });
 	},
 	addColumn({ state, dispatch }) {
-		dispatch('rows', addColumn(state.rows));
+		dispatch('rows', reducer.addColumn(state.rows));
 	},
 	deleteColumn({ state, dispatch }, { col }: { col: number }) {
 		if ((state.rows[0]?.length ?? 0) <= 1) return;
-		dispatch('rows', deleteColumn(state.rows, col));
+		dispatch('rows', reducer.deleteColumn(state.rows, col));
 		dispatch('edit', { kind: 'idle' });
 	},
 	moveRow({ state, dispatch }, { from, to }: { from: number; to: number }) {
 		if (from === to) return;
-		dispatch('rows', moveRow(state.rows, from, to));
+		dispatch('rows', reducer.moveRow(state.rows, from, to));
 		dispatch('edit', { kind: 'idle' });
 	},
 	moveColumn({ state, dispatch }, { from, to }: { from: number; to: number }) {
 		if (from === to) return;
-		dispatch('rows', moveColumn(state.rows, from, to));
+		dispatch('rows', reducer.moveColumn(state.rows, from, to));
 		dispatch('edit', { kind: 'idle' });
 	},
 	async loadCSV({ dispatch }) {
