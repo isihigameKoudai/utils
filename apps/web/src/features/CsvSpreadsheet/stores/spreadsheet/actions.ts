@@ -1,8 +1,7 @@
 import { fetchFiles, readCsvFileAsText } from '@utils/core/file';
 import type { ActionsProps } from '@utils/modules/i-state';
 
-import { parseCsvRows } from '../../domains/csvSchema';
-import { rowsToCsv, serializeCell } from '../../domains/serializeCell';
+import { parseCsvRows, rowsToCsv, serializeCell } from '../../domains/csv';
 import {
 	addColumn,
 	addRow,
@@ -18,7 +17,10 @@ import {
 	startEditing,
 } from '../../domains/spreadsheet';
 import type { queries } from './queries';
-import type { CellPosition, CsvSpreadsheetState } from './type';
+import type {
+	CellPosition,
+	CsvSpreadsheetState,
+} from '../../domains/spreadsheet';
 
 /**
  * ストアの action は「薄い境界」。

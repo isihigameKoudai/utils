@@ -1,4 +1,4 @@
-import type { CellPosition, EditState } from '../stores/spreadsheet/type';
+import type { CellPosition, EditState } from './types';
 
 /**
  * CsvSpreadsheet の状態遷移を表す純粋関数群。

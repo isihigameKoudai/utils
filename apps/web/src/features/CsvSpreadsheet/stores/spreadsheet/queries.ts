@@ -1,6 +1,9 @@
 import type { QueriesProps } from '@utils/modules/i-state';
 
-import type { CellPosition, CsvSpreadsheetState } from './type';
+import type {
+	CellPosition,
+	CsvSpreadsheetState,
+} from '../../domains/spreadsheet';
 
 // selectedCell / editingCell / editValue は内部の EditState（判別可能ユニオン）から
 // 「投影」した派生値。状態そのものは単一の `edit` に集約されているが、

@@ -1,4 +1,4 @@
-import type { CsvSafeValue } from './brand';
+import type { CsvSafeValue } from './types';
 
 const isFormulaPrefix = (value: string): boolean => {
 	if (value.length === 0) return false;

@@ -1,4 +1,4 @@
-import type { CsvSpreadsheetState } from './type';
+import type { CsvSpreadsheetState } from '../../domains/spreadsheet';
 
 export const initialState: CsvSpreadsheetState = {
 	rows: [],

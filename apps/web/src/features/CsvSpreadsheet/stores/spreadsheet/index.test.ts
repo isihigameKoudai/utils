@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { Dispatch } from '@utils/modules/i-state';
 
-import { parseCsvRows } from '../../domains/csvSchema';
+import { parseCsvRows } from '../../domains/csv';
 import {
 	cellExists,
 	clearCell,
