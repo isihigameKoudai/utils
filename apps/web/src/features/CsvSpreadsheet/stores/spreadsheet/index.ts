@@ -4,8 +4,9 @@ import { actions } from './actions';
 import { queries } from './queries';
 import { initialState } from './state';
 
-export { actions, serializeCell } from './actions';
-export { queries } from './queries';
+export { actions };
+export { serializeCell } from '../../domains/serializeCell';
+export { queries };
 export type { CellPosition, CsvSpreadsheetState } from './type';
 
 export const CsvSpreadsheetStore = defineStore({

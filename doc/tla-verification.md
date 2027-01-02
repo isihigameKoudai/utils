@@ -20,19 +20,21 @@ pnpm verify:tla
 
 `apps/web/src/features/CsvSpreadsheet/stores/spreadsheet/spreadsheet.tla.ts`
 
-`rows` / `selectedCell` / `editingCell` の同期遷移をモデル化している。現在は以下の反例が出るため
-`pnpm verify:tla` は違反（exit 12）で終わる。
+`rows` と `edit`（selectedCell・editingCell・editValue を統合した判別可能ユニオン）の
+同期遷移をモデル化している。かつては `deleteRow` / `deleteColumn` が `selectedCell`
+だけをクリアして `editingCell` を残すため、以下の反例が出て `pnpm verify:tla` が違反
+（exit 12）で終わっていた。
 
-```
+```text
 startEditing(1,0) → deleteRow(0)
   rows は 1 行になるが editingCell は {row:1,col:0} のまま
   → 不変条件 editingInBounds が false
 ```
 
-`deleteRow` / `deleteColumn` が `selectedCell` だけをクリアし `editingCell` を残すのが原因。
-実 UI では削除ボタンのクリック時に入力欄の `onBlur` が先に `commitEdit` を呼ぶため、
-この経路は現状到達しない（ストア単体の契約の緩さ）。ストア側で `editingCell` も
-クリアすればチェックは通る。
+現在は選択・編集状態を `EditState`（`idle` | `selected` | `editing`）に統合し、
+`deleteRow` / `deleteColumn` / `moveRow` / `moveColumn` が `edit` ごと `idle` に倒す。
+これにより「編集中のセルが範囲外を指す」という不正状態を型で表現できなくなり、
+モデル検査は違反なしで通る（257 状態、depth 15）。
 
 ## モデルの前提（有界）
 
