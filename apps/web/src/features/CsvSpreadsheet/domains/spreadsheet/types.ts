@@ -19,9 +19,3 @@ export type EditState =
 			readonly cell: CellPosition;
 			readonly draft: string;
 	  }; // 編集中（下書きを持つ）
-
-export type CsvSpreadsheetState = {
-	rows: string[][];
-	fileName: string | null;
-	edit: EditState;
-};

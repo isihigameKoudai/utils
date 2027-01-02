@@ -3,10 +3,8 @@ import type { ActionsProps } from '@utils/modules/i-state';
 
 import { parseCsvRows, rowsToCsv, serializeCell } from '../../domains/csv';
 import { reducer } from '../../domains/spreadsheet';
-import type {
-	CellPosition,
-	CsvSpreadsheetState,
-} from '../../domains/spreadsheet';
+import type { CellPosition } from '../../domains/spreadsheet';
+import type { CsvSpreadsheetState } from './type';
 import type { queries } from './queries';
 
 /**
