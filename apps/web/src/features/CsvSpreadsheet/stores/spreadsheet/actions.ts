@@ -1,9 +1,10 @@
 import { fetchFiles, readCsvFileAsText } from '@utils/core/file';
 import type { ActionsProps } from '@utils/modules/i-state';
 
-import { parseCsvRows, rowsToCsv, serializeCell } from '../../domains/csv';
-import { reducer } from '../../domains/spreadsheet';
-import type { CellPosition } from '../../domains/spreadsheet';
+import { parseCsvRows } from '../../domains/csv/schema';
+import { rowsToCsv, serializeCell } from '../../domains/csv/serialize';
+import { reducer } from '../../domains/spreadsheet/reducer';
+import type { CellPosition } from '../../domains/spreadsheet/types';
 import type { CsvSpreadsheetState } from './type';
 import type { queries } from './queries';
 

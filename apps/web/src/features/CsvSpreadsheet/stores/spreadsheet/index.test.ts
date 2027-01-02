@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { Dispatch } from '@utils/modules/i-state';
 
-import { parseCsvRows } from '../../domains/csv';
-import { reducer } from '../../domains/spreadsheet';
+import { parseCsvRows } from '../../domains/csv/schema';
+import { reducer } from '../../domains/spreadsheet/reducer';
 import {
 	actions,
 	type CellPosition,

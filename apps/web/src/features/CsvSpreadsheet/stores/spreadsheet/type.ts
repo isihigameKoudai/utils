@@ -1,4 +1,4 @@
-import type { EditState } from '../../domains/spreadsheet';
+import type { EditState } from '../../domains/spreadsheet/types';
 
 /**
  * store（i-state）が管理する状態の型。

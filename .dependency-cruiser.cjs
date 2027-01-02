@@ -93,6 +93,27 @@ module.exports = {
       from: { path: '^apps/web/src/shared/' },
       to: { path: '^apps/web/src/features/' },
     },
+    // ── feature の domains は「純粋ドメイン層」（leaf） ───────────────────
+    // store → domain の一方向だけを許し、domain → 上位レイヤを禁止する。
+    // 依存できるのは @utils/core（＋ valibot）と同一 domains 配下のみ。
+    {
+      name: 'feature-domain-not-to-upper-layers',
+      comment:
+        'feature の domains は同一 feature の stores/services/hooks/ui/pages/layouts/api/modules を import してはならない（store → domain の一方向のみ許可）',
+      severity: 'error',
+      from: { path: '^apps/web/src/features/([^/]+)/domains/' },
+      to: {
+        path: '^apps/web/src/features/$1/(stores|services|hooks|ui|pages|layouts|api|modules)/',
+      },
+    },
+    {
+      name: 'feature-domain-not-to-react-or-modules',
+      comment:
+        'feature の domains は @utils/modules（React/UI ラッパ・i-state）や react を import してはならない',
+      severity: 'error',
+      from: { path: '^apps/web/src/features/([^/]+)/domains/' },
+      to: { path: '^(packages/modules/|react)' },
+    },
     // ── 垂直レイヤリング（上記 LAYER_LEVELS から生成） ───────────────────
     ...featureLayerRules,
     ...sharedLayerRules,
