@@ -1,11 +1,13 @@
-import type { CellPosition, CsvSpreadsheetState } from './types';
+import type { CsvSpreadsheetState, EditState } from './types';
 
 /**
- * read 側（CQRS）: 状態からの値の投影（selector）。
+ * read 側（CQRS）: 状態から UI が使う値を取り出す selector。
  *
- * `edit: EditState` から selectedCell / editingCell / editValue を導出する
- * 純粋な読み出し関数群。reducer（write 側）と対を成すが、こちらは状態を
- * 変えず、値を返すだけ。i-state には依存しない（domain の leaf）。
+ * 派生値（hasData / rowCount / colCount）と単純な読み出し（rows / fileName）は
+ * ここで計算する。一方、選択・編集中の状態は、投影せず `EditState`
+ * （判別可能ユニオン）をそのまま UI に渡す。UI 側が `edit.kind` で網羅的に
+ * 分岐することで、「下書きを持たない編集中」のような不正状態を UI 層でも
+ * 型で排除できる。i-state には依存しない（domain の leaf）。
  */
 
 export const selectors = {
@@ -19,14 +21,6 @@ export const selectors = {
 
 	colCount: (state: CsvSpreadsheetState): number => state.rows[0]?.length ?? 0,
 
-	// 以下 3 つは EditState の「投影」。idle / selected / editing の判別を
-	// selector が担い、UI には select済み・編集中のセルと下書き値を渡す。
-	selectedCell: (state: CsvSpreadsheetState): CellPosition | null =>
-		state.edit.kind === 'idle' ? null : state.edit.cell,
-
-	editingCell: (state: CsvSpreadsheetState): CellPosition | null =>
-		state.edit.kind === 'editing' ? state.edit.cell : null,
-
-	editValue: (state: CsvSpreadsheetState): string =>
-		state.edit.kind === 'editing' ? state.edit.draft : '',
+	// 選択・編集状態は EditState をそのまま返す（loose な null 許容に投影しない）。
+	edit: (state: CsvSpreadsheetState): EditState => state.edit,
 };

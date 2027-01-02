@@ -16,8 +16,9 @@ export const Toolbar = () => {
 	const { queries, actions } = CsvSpreadsheetStore.useStore();
 
 	const hasData = queries.hasData;
-	const selectedRow = queries.selectedCell?.row ?? null;
-	const selectedCol = queries.selectedCell?.col ?? null;
+	const edit = queries.edit;
+	const selectedRow = edit.kind === 'idle' ? null : edit.cell.row;
+	const selectedCol = edit.kind === 'idle' ? null : edit.cell.col;
 
 	return (
 		<Root>

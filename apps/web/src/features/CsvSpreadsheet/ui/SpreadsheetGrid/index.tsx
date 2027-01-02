@@ -41,21 +41,29 @@ export const SpreadsheetGrid = () => {
 	const [dragState, setDragState] = useState<DragState | null>(null);
 	const [dropIndex, setDropIndex] = useState<number | null>(null);
 
+	// edit: EditState を kind で分岐して投影する。
+	// selectedCell / editingCell は常に整合（editing は cell と draft を同時に持つ）ので、
+	// 型が不正な組み合わせを許さない。draft は editing のときだけ存在する。
+	const edit = queries.edit;
+	const selectedCell = edit.kind === 'idle' ? null : edit.cell;
+	const editingCell = edit.kind === 'editing' ? edit.cell : null;
+	const editValue = edit.kind === 'editing' ? edit.draft : '';
+
 	useEffect(() => {
-		if (queries.editingCell && inputRef.current) {
+		if (editingCell && inputRef.current) {
 			inputRef.current.focus();
 			inputRef.current.select();
 		}
-	}, [queries.editingCell]);
+	}, [editingCell]);
 
 	useEffect(() => {
-		if (queries.selectedCell) {
+		if (selectedCell) {
 			const el = document.getElementById(
-				`cell-${queries.selectedCell.row}-${queries.selectedCell.col}`,
+				`cell-${selectedCell.row}-${selectedCell.col}`,
 			);
 			el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 		}
-	}, [queries.selectedCell]);
+	}, [selectedCell]);
 
 	const handleRowDragStart = (e: React.DragEvent, ri: number) => {
 		e.dataTransfer.effectAllowed = 'move';
@@ -107,7 +115,7 @@ export const SpreadsheetGrid = () => {
 	};
 
 	const handleCellClick = (pos: CellPosition) => {
-		if (queries.editingCell) {
+		if (editingCell) {
 			actions.commitEdit();
 		}
 		actions.selectCell(pos);
@@ -119,8 +127,8 @@ export const SpreadsheetGrid = () => {
 	};
 
 	const handleContainerKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-		if (queries.editingCell) return;
-		const sel = queries.selectedCell;
+		if (editingCell) return;
+		const sel = selectedCell;
 		if (!sel) return;
 
 		const { row, col } = sel;
@@ -166,7 +174,6 @@ export const SpreadsheetGrid = () => {
 
 	const handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
 		e.stopPropagation();
-		const editingCell = queries.editingCell;
 		if (!editingCell) return;
 
 		const { row, col } = editingCell;
@@ -300,11 +307,9 @@ export const SpreadsheetGrid = () => {
 								</RowNumberCell>
 								{row.map((cell, ci) => {
 									const isSelected =
-										queries.selectedCell?.row === ri &&
-										queries.selectedCell?.col === ci;
+										selectedCell?.row === ri && selectedCell?.col === ci;
 									const isEditing =
-										queries.editingCell?.row === ri &&
-										queries.editingCell?.col === ci;
+										editingCell?.row === ri && editingCell?.col === ci;
 									const isHeader = ri === 0;
 
 									return (
@@ -358,7 +363,7 @@ export const SpreadsheetGrid = () => {
 													id="cell-edit-input"
 													name="cell-value"
 													type="text"
-													value={queries.editValue}
+													value={editValue}
 													onChange={(e) => actions.setEditValue(e.target.value)}
 													onKeyDown={handleInputKeyDown}
 													onBlur={() => actions.commitEdit()}

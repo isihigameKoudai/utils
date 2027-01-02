@@ -258,49 +258,15 @@ describe('queries', () => {
 		expect(queries.colCount(makeState())).toBe(0);
 	});
 
-	it('selectedCell: 選択中のセル位置を返す', () => {
-		const pos: CellPosition = { row: 1, col: 2 };
-		expect(
-			queries.selectedCell(
-				makeState({ edit: { kind: 'selected', cell: pos } }),
-			),
-		).toEqual(pos);
-	});
-
-	it('selectedCell: 編集中も選択セルを返す', () => {
-		const pos: CellPosition = { row: 0, col: 0 };
-		expect(
-			queries.selectedCell(
-				makeState({ edit: { kind: 'editing', cell: pos, draft: 'x' } }),
-			),
-		).toEqual(pos);
-	});
-
-	it('editingCell: 編集中のセル位置を返す', () => {
-		const pos: CellPosition = { row: 0, col: 0 };
-		expect(
-			queries.editingCell(
-				makeState({ edit: { kind: 'editing', cell: pos, draft: '' } }),
-			),
-		).toEqual(pos);
-	});
-
-	it('editingCell: 選択のみなら null', () => {
-		expect(
-			queries.editingCell(
-				makeState({ edit: { kind: 'selected', cell: { row: 0, col: 0 } } }),
-			),
-		).toBeNull();
-	});
-
-	it('editValue: 編集中の値を返す', () => {
-		expect(
-			queries.editValue(
-				makeState({
-					edit: { kind: 'editing', cell: { row: 0, col: 0 }, draft: 'test' },
-				}),
-			),
-		).toBe('test');
+	it('edit: 選択・編集状態（EditState）をそのまま返す', () => {
+		const state = makeState({
+			edit: { kind: 'editing', cell: { row: 0, col: 0 }, draft: 'test' },
+		});
+		expect(queries.edit(state)).toEqual({
+			kind: 'editing',
+			cell: { row: 0, col: 0 },
+			draft: 'test',
+		});
 	});
 
 	it('fileName: ファイル名を返す', () => {
